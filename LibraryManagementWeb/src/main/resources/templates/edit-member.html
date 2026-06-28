@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Member</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">✏️ Edit Member</h2>
+
+    <form th:action="@{/members/update}"
+          th:object="${member}"
+          method="post">
+
+        <input type="hidden" th:field="*{memberId}">
+
+        <div class="mb-3">
+
+            <label>Name</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{name}"
+                   required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Email</label>
+
+            <input type="email"
+                   class="form-control"
+                   th:field="*{email}"
+                   required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Phone</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{phone}"
+                   required>
+
+        </div>
+
+        <button class="btn btn-success">
+            Update Member
+        </button>
+
+        <a href="/members" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Library Management System |
+    Developed by Md Fahad
+
+</footer>
+</body>
+</html>

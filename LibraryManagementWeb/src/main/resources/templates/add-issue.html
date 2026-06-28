@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Issue Book</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div class="container mt-5 flex-grow-1">
+
+<h2 class="text-center mb-4">
+
+Issue Book
+
+</h2>
+<div th:if="${error}" class="alert alert-danger">
+    <span th:text="${error}"></span>
+</div>
+<form th:action="@{/issues/save}"
+      th:object="${issue}"
+      method="post">
+
+<div class="mb-3">
+
+<label>Select Book</label>
+
+<select th:field="*{book}"
+        class="form-control">
+
+<option th:each="book : ${books}"
+        th:value="${book.bookId}"
+        th:text="${book.title}">
+
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Select Member</label>
+
+<select th:field="*{member}"
+        class="form-control">
+
+<option th:each="member : ${members}"
+        th:value="${member.memberId}"
+        th:text="${member.name}">
+
+</option>
+
+</select>
+
+</div>
+
+<button class="btn btn-success">
+
+Issue Book
+
+</button>
+
+<a href="/issues"
+   class="btn btn-secondary">
+
+Back
+
+</a>
+
+</form>
+
+</div>
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Library Management System |
+    Developed by Md Fahad
+
+</footer>
+</body>
+</html>

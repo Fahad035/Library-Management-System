@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Issued Books</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div class="container mt-5 flex-grow-1">
+
+<h1 class="text-center mb-4">🔄 Issued Books</h1>
+
+<a href="/issues/new"
+   class="btn btn-primary mb-3">
+
+Issue Book
+
+</a>
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+<th>ID</th>
+<th>Book</th>
+<th>Member</th>
+<th>Issue Date</th>
+<th>Return Date</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="issue : ${issues}">
+
+<td th:text="${issue.issueId}"></td>
+<td th:text="${issue.book.title}"></td>
+<td th:text="${issue.member.name}"></td>
+<td th:text="${issue.issueDate}"></td>
+<td th:text="${issue.returnDate}"></td>
+
+<td>
+
+<span th:if="${issue.returned}"
+      class="badge bg-success">
+
+Returned
+
+</span>
+
+<span th:unless="${issue.returned}"
+      class="badge bg-danger">
+
+Issued
+
+</span>
+
+</td>
+
+<td>
+
+<a th:if="${!issue.returned}"
+   th:href="@{/issues/return/{id}(id=${issue.issueId})}"
+   class="btn btn-warning btn-sm">
+
+Return Book
+
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<a href="/" class="btn btn-secondary">
+
+Back
+
+</a>
+
+</div>
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Library Management System |
+    Developed by Md Fahad
+
+</footer>
+</body>
+</html>

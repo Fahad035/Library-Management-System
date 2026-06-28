@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Book</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">✏️ Edit Book</h2>
+
+    <form th:action="@{/books/update}"
+          th:object="${book}"
+          method="post">
+
+        <!-- Hidden ID Field -->
+
+        <input type="hidden" th:field="*{bookId}">
+
+        <div class="mb-3">
+            <label>Title</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{title}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Author</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{author}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Category</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{category}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Quantity</label>
+
+            <input type="number"
+                   class="form-control"
+                   th:field="*{quantity}"
+                   required>
+        </div>
+
+        <button class="btn btn-success">
+            Update Book
+        </button>
+
+        <a href="/books" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Library Management System |
+    Developed by Md Fahad
+
+</footer>
+</body>
+</html>

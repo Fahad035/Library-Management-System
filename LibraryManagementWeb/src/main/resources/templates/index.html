@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8">
+<title>Library Management System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	min-height:100vh;
+}
+
+.hero{
+    padding:100px 20px;
+    text-align:center;
+    color:white;
+}
+
+.card{
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            📚 LibraryMS
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto fw-bold">
+
+                <li class="nav-item">
+					<a class="nav-link" href="/">
+					    <i class="bi bi-speedometer2"></i> Dashboard
+					</a>
+                </li>
+
+                <li class="nav-item">
+					<a class="nav-link" href="/books">
+					    <i class="bi bi-book"></i> Books
+					</a>                </li>
+
+                <li class="nav-item">
+					<a class="nav-link" href="/members">
+					    <i class="bi bi-people"></i> Members
+					</a>
+                </li>
+
+                <li class="nav-item">
+					<a class="nav-link" href="/issues">
+					    <i class="bi bi-arrow-left-right"></i> Issues
+					</a>
+				</li>
+
+            </ul>
+
+            <span class="text-white me-3 ms-3">
+                Welcome,
+                <strong sec:authentication="name"></strong>
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button class="btn btn-danger">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</nav><!-- Hero Section -->
+
+<div class="hero">
+
+    <h1 class="display-4 fw-bold">Welcome to Library Management System</h1>
+
+    <p class="lead">
+        Manage Books, Members and Issued Books Efficiently
+    </p>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="container">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-3">
+
+                <div class="card-body text-center">
+
+                    <h3>📚 Books</h3>
+
+                    <p>Manage all library books.</p>
+
+                    <a href="/books" class="btn btn-primary">
+                        View Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-3">
+
+                <div class="card-body text-center">
+
+                    <h3>👥 Members</h3>
+
+                    <p>Manage library members.</p>
+
+                    <a href="/members" class="btn btn-success">
+                        View Members
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-3">
+
+                <div class="card-body text-center">
+
+                    <h3>🔄 Issued Books</h3>
+
+                    <p>Issue and return books.</p>
+
+                    <a href="/issues" class="btn btn-warning">
+                        View Issued Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Library Management System |
+    Developed by Md Fahad
+
+</footer>
+
+
+</body>
+</html>
